@@ -32,7 +32,7 @@ const plain = (s: string) => cheerio.load(s).text().replace(/\s+/g, " ").trim();
 
 export function createServer(client = new MoodleClient()): McpServer {
   const server = new McpServer(
-    { name: "urca-moodle", version: "0.3.0" },
+    { name: "urca-moodle", version: "0.3.1" },
     {
       instructions:
         "Accès au Moodle de l'Université de Reims (cours.univ-reims.fr) avec le compte de l'utilisateur : lecture, et dépôt de devoirs. " +

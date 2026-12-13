@@ -33,7 +33,7 @@ npm run build
 npm run setup
 ```
 
-Saisis l'identifiant et le mot de passe que tu utilises sur la page de connexion de l'université. **Rien ne s'affiche pendant que tu tapes le mot de passe, c'est normal.**
+Saisis l'identifiant et le mot de passe que tu utilises sur la page de connexion de l'université. Le mot de passe s'affiche sous forme d'étoiles.
 
 Le programme teste la connexion, puis enregistre tes identifiants dans le coffre de ton système. Tu dois voir « Connexion réussie ».
 

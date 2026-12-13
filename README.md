@@ -6,8 +6,9 @@ Connecte ton assistant IA (Claude, Codex…) au Moodle de l'Université de Reims
 - « Explique-moi ce qui est demandé pour le TP2. »
 - « Télécharge les sujets de TP de Systèmes d'exploitation. »
 - « Interroge-moi sur le dernier chapitre. »
+- « Dépose mon notebook dans le rendu de la séance 1. »
 
-Le serveur tourne sur ton ordinateur et fonctionne en **lecture seule** : il ne peut ni déposer un devoir, ni poster un message, ni répondre à un test.
+Le serveur tourne sur ton ordinateur. Il lit tes cours et peut **déposer tes devoirs, après ta confirmation**. Il ne poste pas de message et ne répond pas aux tests.
 
 > Projet étudiant indépendant, non affilié à l'URCA. Vérifie que la charte informatique de l'université et les règles de tes cours autorisent ton usage.
 
@@ -112,8 +113,21 @@ Copy-Item -Recurse -Force skills\* "$HOME\.claude\skills\"
 | `list_notifications` | Dernières notifications |
 | `read_page` | Lit une page (devoir, forum, dossier…) |
 | `download_file` | Télécharge un fichier dans `Téléchargements/URCA` |
+| `prepare_submission` | Contrôle les fichiers à déposer et affiche un récapitulatif, sans rien envoyer |
+| `submit_assignment` | Dépose les fichiers du récapitulatif, puis vérifie qu'ils sont en ligne |
 
 Pour changer de dossier de téléchargement, définis la variable d'environnement `URCA_MOODLE_DIR`.
+
+## Déposer un devoir
+
+1. Demande à l'assistant de déposer tes fichiers en précisant le devoir.
+2. Il affiche un récapitulatif : devoir, date limite, fichiers, dépôt existant. **Rien n'est encore envoyé.**
+3. Tu confirmes. Il dépose, puis relit la page Moodle pour vérifier que les fichiers y sont.
+
+- Par défaut, les fichiers déjà déposés sont conservés. Les remplacer doit être demandé, et le récapitulatif annonce leur suppression.
+- Si le devoir exige une validation finale après l'enregistrement, tu la fais toi-même dans le navigateur.
+- **Laisse ton application demander l'autorisation pour `submit_assignment`.** Si tu as désactivé les demandes d'autorisation, seul l'assistant fait respecter l'étape de confirmation.
+- Ouvre toujours la page du devoir après un dépôt important, et n'attends pas la dernière minute.
 
 ## En cas de problème
 
@@ -123,6 +137,7 @@ Pour changer de dossier de téléchargement, définis la variable d'environnemen
 | « Le CAS a refusé l'identifiant ou le mot de passe » | Relance `npm run setup`, puis redémarre l'assistant |
 | « Le CAS demande une étape supplémentaire » | Connecte-toi une fois dans ton navigateur. La double authentification n'est pas prise en charge |
 | L'assistant ne voit pas le serveur | Vérifie le chemin de `dist/index.js` et redémarre complètement l'application |
+| « Dépôt NON confirmé » ou « État incertain » | Ouvre la page du devoir dans ton navigateur avant de réessayer |
 | Doute sur la connexion | Lance `npm run check` |
 | Erreur de coffre sous Linux | Installe et déverrouille un service compatible Secret Service, comme GNOME Keyring |
 
@@ -135,7 +150,7 @@ Pour changer de dossier de téléchargement, définis la variable d'environnemen
 - **Mot de passe** : il est gardé dans le Gestionnaire d'identifiants (Windows), le Trousseau (macOS) ou Secret Service (Linux), jamais dans un fichier du projet. Il n'est envoyé qu'au serveur de connexion de l'université.
 - **Réseau** : le serveur ne contacte que `cours.univ-reims.fr` et `cas.univ-reims.fr`. Il n'y a aucune statistique d'usage.
 - **Assistant IA** : ce que l'assistant consulte (cours, notes, notifications) est transmis au fournisseur de l'IA que tu utilises.
-- **Lecture seule** : les liens qui déclenchent une action et les tentatives de test sont refusés. Comme dans un navigateur, Moodle enregistre les pages consultées.
+- **Écriture limitée** : la seule modification possible est le dépôt de fichiers dans un devoir. Les liens qui déclenchent une action et les tentatives de test sont refusés. Comme dans un navigateur, Moodle enregistre les pages consultées.
 - **Compte protégé** : si le mot de passe est refusé, le serveur ne réessaie pas, pour éviter un blocage.
 
 ## Comment ça marche

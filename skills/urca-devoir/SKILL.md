@@ -1,6 +1,6 @@
 ---
 name: urca-devoir
-description: Prépare un devoir, TP, projet, dossier ou exposé du Moodle de l'URCA, en retrouvant le sujet et les consignes de rendu dispersés dans le cours, puis en accompagnant le travail jusqu'à la vérification avant dépôt. À utiliser dès que l'utilisateur veut comprendre, commencer, avancer, relire ou vérifier un rendu de cours précis (« aide-moi pour le TP2 », « c'est quoi la consigne », « est-ce que mon notebook est bon à rendre »), même sans citer Moodle.
+description: Prépare un devoir, TP, projet, dossier ou exposé du Moodle de l'URCA, en retrouvant le sujet et les consignes de rendu dispersés dans le cours, puis en accompagnant le travail jusqu'à la vérification et au dépôt des fichiers. À utiliser dès que l'utilisateur veut comprendre, commencer, avancer, relire, vérifier, rendre ou déposer un rendu de cours précis (« aide-moi pour le TP2 », « c'est quoi la consigne », « est-ce que mon notebook est bon à rendre », « dépose ce fichier »), même sans citer Moodle.
 ---
 
 # Préparer un devoir
@@ -51,4 +51,15 @@ Les règles du cours passent avant cette habitude. Si une charte IA existe, l'ap
 
 Reprendre la liste « À déposer » et les contraintes une par une sur les fichiers réels : présent, absent, ou impossible à vérifier. Pour un notebook, contrôler qu'il s'exécute de haut en bas sur un noyau neuf et que les observations demandées sont écrites. Contrôler aussi le format, le nom et la taille des fichiers.
 
-Présenter d'abord ce qui bloque, ensuite ce qui peut être amélioré. Le MCP est en lecture seule : donner le lien de dépôt, et rappeler de vérifier que le statut passe bien à « Remis pour évaluation ». Relire ensuite la page avec `urca-moodle:read_page` si l'utilisateur le demande.
+Présenter d'abord ce qui bloque, ensuite ce qui peut être amélioré.
+
+## 5. Déposer
+
+Un dépôt engage l'utilisateur et peut devenir définitif à la date limite. C'est donc lui qui décide, au vu du récapitulatif exact.
+
+1. Appeler `urca-moodle:prepare_submission` avec le lien du devoir et les chemins complets des fichiers. Code et vidéo ont souvent chacun leur devoir : préparer un dépôt par lien, sans les confondre. Un dossier doit d'abord être compressé en ZIP.
+2. Montrer le récapitulatif : devoir, date limite, fichiers, dépôt existant, avertissements. Signaler les problèmes trouvés à l'étape 4. Puis terminer le message par la demande de confirmation et attendre. La demande initiale (« dépose mon TP ») ne vaut pas accord, car l'utilisateur n'a pas encore vu ce qui partira.
+3. Après son accord, appeler `urca-moodle:submit_assignment` avec le code. N'activer `accept_statement` que si l'utilisateur a lui-même accepté la déclaration affichée.
+4. Rapporter le statut renvoyé par Moodle et le lien. En cas de « brouillon », « NON confirmé » ou « état incertain », le dire en premier et faire vérifier la page avant toute nouvelle tentative.
+
+Garder `mode: "add"` sauf si l'utilisateur veut remplacer son dépôt : `replace` supprime tous les fichiers déjà en ligne.

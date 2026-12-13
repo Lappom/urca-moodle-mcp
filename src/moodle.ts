@@ -108,6 +108,27 @@ export class MoodleClient {
     });
   }
 
+  /** Envoie un formulaire. Jamais rejoué automatiquement : un envoi ne doit pas partir deux fois. */
+  async post(path: string, body: URLSearchParams): Promise<{ url: URL; $: cheerio.CheerioAPI }> {
+    const page = await this.#http.request(moodleUrl(path), { method: "POST", body });
+    const html = await page.response.text();
+    if (isLoggedOut(page, html)) throw new Error("la session Moodle a expiré pendant l'envoi");
+    if (!page.response.ok) throw new Error(`HTTP ${page.response.status}`);
+    return { url: page.url, $: cheerio.load(html) };
+  }
+
+  async postJson<T>(path: string, body: URLSearchParams | FormData, timeoutMs = 60_000): Promise<T> {
+    const { response } = await this.#http.request(moodleUrl(path), { method: "POST", body, signal: AbortSignal.timeout(timeoutMs) });
+    const text = await response.text();
+    try {
+      const data = JSON.parse(text) as T;
+      if (data && typeof data === "object") return data;
+    } catch {
+      // Réponse HTML : traitée comme une erreur ci-dessous.
+    }
+    throw new Error(`Réponse inattendue de Moodle (HTTP ${response.status}). Le rendu en ligne n'a pas été modifié.`);
+  }
+
   /** Appelle une fonction AJAX interne de Moodle (celles qu'utilise le site lui-même). */
   async ajax<T>(methodname: string, args: Record<string, unknown>): Promise<T> {
     return this.#withSession(async () => {

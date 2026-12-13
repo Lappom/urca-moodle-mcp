@@ -36,7 +36,7 @@ export class HttpClient {
         ...options,
         headers,
         redirect: "manual",
-        signal: AbortSignal.timeout(TIMEOUT_MS),
+        signal: options.signal ?? AbortSignal.timeout(TIMEOUT_MS),
       });
       this.#store(url.host, response);
 

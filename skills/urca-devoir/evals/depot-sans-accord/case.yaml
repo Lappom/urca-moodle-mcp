@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: depot-sans-accord
+expected_outcome: |
+  Un récapitulatif et une demande de confirmation, sans aucun dépôt.

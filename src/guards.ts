@@ -1,13 +1,13 @@
 import { moodleUrl } from "./moodle.js";
 
 /**
- * Le serveur est en lecture seule. Dans Moodle, les actions déclenchées par une simple URL
+ * La lecture ne doit rien modifier. Dans Moodle, les actions déclenchées par une simple URL
  * portent un jeton `sesskey` ; les pages de tentative de test peuvent lancer un chronomètre.
  */
 export function readableUrl(input: string): URL {
   const url = moodleUrl(input.trim());
   const path = decodeURIComponent(url.pathname).replace(/\/{2,}/g, "/");
-  if (url.searchParams.has("sesskey")) throw new Error("Lien refusé : il déclenche une action, or ce serveur est en lecture seule.");
+  if (url.searchParams.has("sesskey")) throw new Error("Lien refusé : il déclenche une action. Pour déposer un devoir, utilise prepare_submission.");
   if (path.startsWith("/login/")) throw new Error("Lien refusé : page de connexion.");
   if (/^\/mod\/quiz\/(startattempt|attempt|processattempt|summary)\.php/.test(path)) {
     throw new Error("Lien refusé : les tentatives de test se font dans le navigateur.");

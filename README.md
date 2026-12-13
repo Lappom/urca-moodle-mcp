@@ -7,9 +7,9 @@ Serveur [MCP](https://modelcontextprotocol.io) local qui permet à un assistant 
 | Outil | Rôle |
 |---|---|
 | `list_courses` | Cours suivis et progression |
-| `get_course` | Sections et activités d'un cours |
+| `get_course` | Sections, consignes et activités d'un cours |
 | `find_activity` | Recherche par nom dans tous les cours |
-| `list_deadlines` | Devoirs et échéances |
+| `list_deadlines` | Échéances, minuit expliqué, devoirs sans date compris |
 | `get_grades` | Notes, globales ou par cours |
 | `list_notifications` | Dernières notifications |
 | `read_page` | Lit une page (devoir, forum, dossier…) en Markdown |
@@ -34,6 +34,18 @@ claude mcp add -s user urca-moodle -- node /chemin/absolu/urca-moodle-mcp/dist/i
 Autres clients : commande `node`, argument `/chemin/absolu/urca-moodle-mcp/dist/index.js`.
 
 Les fichiers vont dans `~/Downloads/URCA` ; la variable `URCA_MOODLE_DIR` permet de changer de dossier.
+
+## Skills
+
+Le MCP donne l'accès à Moodle ; les skills (dossier `skills/`) expliquent comment bien s'en servir.
+
+| Skill | Rôle |
+|---|---|
+| `urca-semaine` | Échéances, pièges de dates et planning |
+| `urca-devoir` | Retrouve le sujet et les consignes, guide le travail, vérifie avant dépôt |
+| `urca-revision` | Fiches, entraînement et interrogation à partir des supports du cours |
+
+Claude Code : copier ou lier chaque dossier dans `~/.claude/skills/`. Chaque skill a un cas de test dans `evals/`.
 
 ## Fonctionnement et sécurité
 

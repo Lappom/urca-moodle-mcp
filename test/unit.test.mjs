@@ -28,3 +28,9 @@ test("convertit le HTML en Markdown", () => {
   assert.match(md, /\| A \| 1 \|/);
   assert.doesNotMatch(md, /script|x$/);
 });
+
+test("signale les échéances à minuit comme la veille au soir", async () => {
+  const { deadline } = await import("../dist/server.js");
+  assert.match(deadline(Date.UTC(2026, 11, 19, 23, 0) / 1000), /20 décembre.*minuit.*samedi 19 décembre au soir/);
+  assert.doesNotMatch(deadline(Date.UTC(2026, 11, 13, 22, 59) / 1000), /minuit/);
+});

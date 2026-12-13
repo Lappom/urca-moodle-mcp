@@ -1,6 +1,6 @@
 {
   "name": "urca-moodle-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Serveur MCP local pour le Moodle de l'Université de Reims Champagne-Ardenne (connexion CAS)",
   "type": "module",
   "private": true,

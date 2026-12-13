@@ -1,0 +1,31 @@
+{
+  "name": "urca-moodle-mcp",
+  "version": "0.1.0",
+  "description": "Serveur MCP local pour le Moodle de l'Université de Reims Champagne-Ardenne (connexion CAS)",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "bin": {
+    "urca-moodle-mcp": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "setup": "node dist/index.js setup",
+    "check": "node dist/index.js check",
+    "logout": "node dist/index.js logout",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@napi-rs/keyring": "^2.1.2",
+    "cheerio": "^1.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
